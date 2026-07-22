@@ -1,0 +1,12 @@
+Metadata_Column,Unique_Values,Spearman_Correlation,Audit_Result
+Timestamp,50000,0.0,Safe
+Event_ID,30000,0.0,Safe
+BF_State_ID,23,0.0,Safe
+BF_State_Name,23,0.0,Safe
+BF_State_Risk,5,0.0,Safe
+CO_State_ID,23,0.0,Safe
+CO_State_Name,23,0.0,Safe
+CO_State_Risk,5,0.0,Safe
+Prediction_Window,1,0.0,Safe
+Minutes_To_Incident,2,0.8944271909999157,High Leakage Risk
+Safety_Lead_Indicator,2,0.5833501491364915,Monitor

@@ -1,0 +1,2 @@
+Equation_Checked,Mean_Error,Max_Error,Violations_Count,Total_Rows,Violation_Percentage,Status,Engineering_Explanation
+Safety_Index = 100 - Compound_Risk_Score,26.23038461374611,100.0,49160,50000,98.32,FAIL,"Safety_Index and Compound_Risk_Score diverge because Safety_Index is derived from rule-deductions in the RuleEngine, while Compound_Risk_Score is max-weighted sensor deviations. During class-wise generation, raw Safety_Index is preserved while Compound_Risk_Score is recalculated, causing variance."

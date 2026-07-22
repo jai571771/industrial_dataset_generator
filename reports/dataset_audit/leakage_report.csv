@@ -1,0 +1,25 @@
+Variable,Spearman_Corr_With_Target,Leakage_Risk,Reason/Recommendation
+Safety_Index,-0.9649573439100563,Critical,Direct mathematical component of target classification criteria. Must exclude from ML training.
+Compound_Risk_Score,0.7322507656117709,Critical,Direct mathematical component of target classification criteria. Must exclude from ML training.
+Minutes_To_Incident,-0.8944271909999157,High,Extremely high correlation with target labels. Represents direct downstream information leak.
+Safety_Lead_Indicator,0.5833501491364915,Medium,Moderate correlation. Evaluated rules or safety index aggregates.
+Rule_R001,0.7961652852302337,Medium,Moderate correlation. Evaluated rules or safety index aggregates.
+Rule_R002,,Low,Minor statistical correlation with safety incident states.
+Rule_R003,0.6447197066172842,Medium,Moderate correlation. Evaluated rules or safety index aggregates.
+Rule_R004,0.4491110486322841,Low,Minor statistical correlation with safety incident states.
+Rule_R005,,Low,Minor statistical correlation with safety incident states.
+Rule_R006,,Low,Minor statistical correlation with safety incident states.
+Rule_R007,,Low,Minor statistical correlation with safety incident states.
+Rule_R008,,Low,Minor statistical correlation with safety incident states.
+Rule_R009,,Low,Minor statistical correlation with safety incident states.
+Rule_R010,,Low,Minor statistical correlation with safety incident states.
+Rule_R011,,Low,Minor statistical correlation with safety incident states.
+Rule_R012,,Low,Minor statistical correlation with safety incident states.
+Rule_R013,0.39382071346861003,Low,Minor statistical correlation with safety incident states.
+Rule_R014,,Low,Minor statistical correlation with safety incident states.
+Rule_R015,,Low,Minor statistical correlation with safety incident states.
+Rule_R016,0.39045960786966344,Low,Minor statistical correlation with safety incident states.
+Rule_R017,,Low,Minor statistical correlation with safety incident states.
+Rule_R018,-0.26284789540088727,Low,Minor statistical correlation with safety incident states.
+Rule_R019,0.5658631046081581,Medium,Moderate correlation. Evaluated rules or safety index aggregates.
+Rule_R020,,Low,Minor statistical correlation with safety incident states.

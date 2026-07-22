@@ -1,0 +1,12 @@
+Row_Index,Timestamp,Future_Risk_Level,BF_CO,CO_CO,Compound_Risk_Score,Conflict_Reason
+2655,2026-07-31 03:45:00,Medium,28.14335028504476,2.417064989621513,100.0,Medium risk logged despite Compound Risk Score hitting maximum of 100.
+6854,2026-08-04 23:15:00,Medium,30.618161056295055,2.71458304532534,100.0,Medium risk logged despite Compound Risk Score hitting maximum of 100.
+20244,2026-08-01 17:01:00,Medium,126.35530308306654,2.5733559452174344,100.0,Medium risk logged despite Compound Risk Score hitting maximum of 100.
+14206,2026-08-01 22:38:00,Medium,221.39231583491133,2.9621857888711527,100.0,Medium risk logged despite Compound Risk Score hitting maximum of 100.
+14272,2026-08-05 22:17:00,Medium,231.3922615853605,2.934156270228743,100.0,Medium risk logged despite Compound Risk Score hitting maximum of 100.
+24733,2026-08-06 14:24:00,Medium,168.9083038626236,2.6147244266956235,100.0,Medium risk logged despite Compound Risk Score hitting maximum of 100.
+13022,2026-08-03 23:28:00,Medium,224.0188740978028,2.871102378116746,100.0,Medium risk logged despite Compound Risk Score hitting maximum of 100.
+2147,2026-08-01 17:47:00,Medium,229.6098563558349,2.5185703610773187,100.0,Medium risk logged despite Compound Risk Score hitting maximum of 100.
+14833,2026-08-01 02:59:00,Medium,28.06570974777419,2.3300761289908243,100.0,Medium risk logged despite Compound Risk Score hitting maximum of 100.
+23577,2026-07-29 00:26:00,Medium,30.002041570921605,2.1473071794988474,100.0,Medium risk logged despite Compound Risk Score hitting maximum of 100.
+13491,2026-07-29 02:27:00,Medium,29.992787169912777,1.937668360556125,100.0,Medium risk logged despite Compound Risk Score hitting maximum of 100.

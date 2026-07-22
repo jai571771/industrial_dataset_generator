@@ -1,0 +1,6 @@
+Feature,Expected_Trend,Means_Low_Med_High_Crit,Status,Violations
+Gas_Risk_Index,increasing,"[0.88, 29.05, 55.58, 84.52]",PASS,None
+Thermal_Risk_Index,increasing,"[0.77, 17.74, 0.0, 2.75]",FAIL,Medium->High (decayed by 17.74)
+Compound_Risk_Score,increasing,"[17.55, 65.76, 85.48, 94.96]",PASS,None
+Safety_Index,decreasing,"[91.24, 67.0, 41.03, 17.17]",PASS,None
+Equipment_Health_Index,decreasing,"[94.45, 75.49, 100.0, 98.59]",FAIL,Medium->High (rose by 24.51)

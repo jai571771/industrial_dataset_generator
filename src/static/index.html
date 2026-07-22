@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial Safety Intelligence Platform - Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --panel-bg: rgba(17, 24, 39, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            
+            --color-low: #00f2fe;
+            --color-medium: #ffd200;
+            --color-high: #ff7600;
+            --color-critical: #ff3366;
+            --color-text: #f3f4f6;
+            --color-muted: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(0, 242, 254, 0.04) 0px, transparent 50%),
+                radial-gradient(at 90% 80%, rgba(255, 51, 102, 0.04) 0px, transparent 50%);
+            color: var(--color-text);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Layout Container */
+        .wrapper {
+            max-width: 1600px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Glassmorphism Panel style */
+        .glass-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Header Style */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(0, 242, 254, 0.2);
+            padding-bottom: 16px;
+        }
+
+        .header-title h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #00f2fe, #4facfe, #ff3366);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-title p {
+            font-size: 0.9rem;
+            color: var(--color-muted);
+            margin-top: 4px;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .status-pill {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .status-dot.pulsing {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* Control Bar */
+        .controls-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stream-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #0b0f19;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.55);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--color-text);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .speed-slider {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--color-muted);
+        }
+
+        .speed-slider input {
+            cursor: pointer;
+            accent-color: var(--color-low);
+        }
+
+        .stream-meta {
+            font-family: 'Share Tech Mono', monospace;
+            display: flex;
+            gap: 24px;
+            font-size: 1.05rem;
+        }
+
+        .meta-item span {
+            color: var(--color-low);
+        }
+
+        /* Main Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 24px;
+            flex: 1;
+        }
+
+        /* Left Side: Risk Predictions & Gauges */
+        .prediction-column {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .gauge-card {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gauge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--color-low);
+            transition: background 0.3s ease;
+        }
+
+        .gauge-card.state-low::before { background: var(--color-low); }
+        .gauge-card.state-medium::before { background: var(--color-medium); }
+        .gauge-card.state-high::before { background: var(--color-high); }
+        .gauge-card.state-critical::before { background: var(--color-critical); }
+
+        .gauge-svg-container {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin-top: 16px;
+        }
+
+        .gauge-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.05);
+            stroke-width: 14;
+        }
+
+        .gauge-value-arc {
+            fill: none;
+            stroke-width: 14;
+            stroke-linecap: round;
+            stroke-dasharray: 565.48; /* 2 * PI * r (r=90) */
+            stroke-dashoffset: 565.48;
+            transform: rotate(-90deg);
+            transform-origin: center;
+            transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.3s ease;
+        }
+
+        .gauge-center-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .risk-value-label {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px currentColor;
+        }
+
+        .risk-conf-label {
+            font-size: 0.9rem;
+            color: var(--color-muted);
+            margin-top: 4px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        /* Probabilities Breakdown */
+        .prob-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .prob-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .prob-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .prob-track {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 4px;
+            height: 8px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .prob-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 4px;
+            transition: width 0.4s cubic-bezier(0.1, 0.8, 0.3, 1), background-color 0.3s ease;
+        }
+
+        .prob-bar.low { background-color: var(--color-low); box-shadow: 0 0 8px var(--color-low); }
+        .prob-bar.medium { background-color: var(--color-medium); box-shadow: 0 0 8px var(--color-medium); }
+        .prob-bar.high { background-color: var(--color-high); box-shadow: 0 0 8px var(--color-high); }
+        .prob-bar.critical { background-color: var(--color-critical); box-shadow: 0 0 8px var(--color-critical); }
+
+        /* Right Side: Telemetry Grid */
+        .telemetry-column {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .grid-section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-muted);
+            border-left: 3px solid var(--color-low);
+            padding-left: 8px;
+            margin-bottom: 4px;
+        }
+
+        .telemetry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        /* SCADA Tag Card */
+        .scada-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            height: 120px;
+        }
+
+        .scada-header {
+            display: flex;
+            justify-content: space-between;
+            color: var(--color-muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .scada-value {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-text);
+            margin: 8px 0;
+            transition: color 0.3s ease;
+        }
+
+        .scada-indicator {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .scada-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--color-low);
+            transition: width 0.4s ease, background 0.3s ease;
+        }
+
+        .scada-card.alert .scada-fill {
+            background: var(--color-critical);
+            box-shadow: 0 0 8px var(--color-critical);
+        }
+
+        .scada-card.alert .scada-value {
+            color: var(--color-critical);
+        }
+
+        /* Context Cards Flex Grid */
+        .context-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .context-badge {
+            flex: 1;
+            min-width: 180px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .badge-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .badge-label {
+            font-size: 0.75rem;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .badge-value {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .badge-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+            transition: all 0.3s ease;
+        }
+
+        .badge-indicator.active-green {
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+        }
+
+        .badge-indicator.active-red {
+            background: var(--color-critical);
+            box-shadow: 0 0 10px var(--color-critical);
+            animation: pulse-red 1.2s infinite;
+        }
+
+        .badge-indicator.active-orange {
+            background: var(--color-high);
+            box-shadow: 0 0 10px var(--color-high);
+        }
+
+        @keyframes pulse-red {
+            0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(255, 51, 102, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(255, 51, 102, 0); }
+            100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(255, 51, 102, 0); }
+        }
+
+        /* Audit Log Console */
+        .audit-console {
+            background: rgba(8, 12, 21, 0.9);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            height: 140px;
+            overflow-y: auto;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            color: #10b981;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .console-line {
+            display: flex;
+            gap: 8px;
+        }
+
+        .console-time {
+            color: var(--color-muted);
+            min-width: 70px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Header -->
+        <header class="glass-panel">
+            <div class="header-title">
+                <h1>Industrial Safety Intelligence Platform</h1>
+                <p>Phase 3: Real-Time Risk Prediction & SCADA Stream Monitoring</p>
+            </div>
+            <div class="system-status">
+                <div class="status-pill">
+                    <div class="status-dot pulsing"></div>
+                    <span>Model: XGBoost (FeatureSet_B)</span>
+                </div>
+                <div class="status-pill">
+                    <span>Causality: STRICTLY CAUSAL</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stream Console -->
+        <div class="glass-panel controls-container">
+            <div class="stream-controls">
+                <button class="btn btn-primary" id="btnStreamToggle">
+                    <svg style="width:16px;height:16px" viewBox="0 0 24 24"><path fill="currentColor" d="M8,5.14V19.14L19,12.14L8,5.14Z" /></svg>
+                    <span>Start Stream</span>
+                </button>
+                <div class="speed-slider">
+                    <span>Speed:</span>
+                    <input type="range" id="speedRange" min="200" max="3000" step="100" value="1000">
+                    <span id="speedValue">1.0s</span>
+                </div>
+            </div>
+            <div class="stream-meta">
+                <div class="meta-item">Index: <span id="metaIndex">00000</span></div>
+                <div class="meta-item">Ground Truth: <span id="metaTruth" style="color:#fff;">N/A</span></div>
+                <div class="meta-item">Match: <span id="metaMatch">N/A</span></div>
+            </div>
+        </div>
+
+        <!-- Main Body -->
+        <div class="dashboard-grid">
+            <!-- Left Side: Risk Predictions -->
+            <div class="prediction-column">
+                <!-- Gauge Card -->
+                <div class="glass-panel gauge-card state-low" id="riskGaugeCard">
+                    <h3 class="grid-section-title" style="align-self: flex-start;">Predicted Risk Severity</h3>
+                    
+                    <div class="gauge-svg-container">
+                        <svg width="220" height="220" viewBox="0 0 200 200">
+                            <!-- Background Arc -->
+                            <circle class="gauge-bg" cx="100" cy="100" r="90" />
+                            <!-- Value Arc -->
+                            <circle class="gauge-value-arc" id="gaugeArc" cx="100" cy="100" r="90" stroke="var(--color-low)" />
+                        </svg>
+                        <div class="gauge-center-text">
+                            <div class="risk-value-label" id="riskValue" style="color: var(--color-low);">Low</div>
+                            <div class="risk-conf-label" id="riskConf">Conf: 99.8%</div>
+                        </div>
+                    </div>
+
+                    <!-- Confidence Bars -->
+                    <div class="prob-bars">
+                        <div class="prob-row">
+                            <div class="prob-header">
+                                <span>Low Risk</span>
+                                <span id="valProbLow">99.8%</span>
+                            </div>
+                            <div class="prob-track">
+                                <div class="prob-bar low" id="barProbLow" style="width: 99.8%;"></div>
+                            </div>
+                        </div>
+                        <div class="prob-row">
+                            <div class="prob-header">
+                                <span>Medium Risk</span>
+                                <span id="valProbMedium">0.2%</span>
+                            </div>
+                            <div class="prob-track">
+                                <div class="prob-bar medium" id="barProbMedium" style="width: 0.2%;"></div>
+                            </div>
+                        </div>
+                        <div class="prob-row">
+                            <div class="prob-header">
+                                <span>High Risk</span>
+                                <span id="valProbHigh">0.0%</span>
+                            </div>
+                            <div class="prob-track">
+                                <div class="prob-bar high" id="barProbHigh" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="prob-row">
+                            <div class="prob-header">
+                                <span>Critical Risk</span>
+                                <span id="valProbCritical">0.0%</span>
+                            </div>
+                            <div class="prob-track">
+                                <div class="prob-bar critical" id="barProbCritical" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Telemetry Grid -->
+            <div class="telemetry-column">
+                <div class="glass-panel">
+                    <h3 class="grid-section-title">Continuous Process Telemetry</h3>
+                    <div class="telemetry-grid" style="margin-top: 16px;">
+                        
+                        <!-- Blast Flow -->
+                        <div class="scada-card" id="cardBlastFlow">
+                            <div class="scada-header">
+                                <span>Blast Flow</span>
+                                <span>m³/min</span>
+                            </div>
+                            <div class="scada-value" id="valBlastFlow">1500.0</div>
+                            <div class="scada-indicator">
+                                <div class="scada-fill" id="fillBlastFlow"></div>
+                            </div>
+                        </div>
+
+                        <!-- Top Temp -->
+                        <div class="scada-card" id="cardTopTemp">
+                            <div class="scada-header">
+                                <span>Top Temp</span>
+                                <span>°C</span>
+                            </div>
+                            <div class="scada-value" id="valTopTemp">120.0</div>
+                            <div class="scada-indicator">
+                                <div class="scada-fill" id="fillTopTemp"></div>
+                            </div>
+                        </div>
+
+                        <!-- CO Gas Pressure -->
+                        <div class="scada-card" id="cardCoPressure">
+                            <div class="scada-header">
+                                <span>CO Gas Pressure</span>
+                                <span>kPa</span>
+                            </div>
+                            <div class="scada-value" id="valCoPressure">2.20</div>
+                            <div class="scada-indicator">
+                                <div class="scada-fill" id="fillCoPressure"></div>
+                            </div>
+                        </div>
+
+                        <!-- CO Concentration -->
+                        <div class="scada-card" id="cardCoGas">
+                            <div class="scada-header">
+                                <span>CO Level</span>
+                                <span>%</span>
+                            </div>
+                            <div class="scada-value" id="valCoGas">1.50</div>
+                            <div class="scada-indicator">
+                                <div class="scada-fill" id="fillCoGas"></div>
+                            </div>
+                        </div>
+
+                        <!-- BF H2 Level -->
+                        <div class="scada-card" id="cardH2Gas">
+                            <div class="scada-header">
+                                <span>BF H2 Level</span>
+                                <span>%</span>
+                            </div>
+                            <div class="scada-value" id="valH2Gas">1.10</div>
+                            <div class="scada-indicator">
+                                <div class="scada-fill" id="fillH2Gas"></div>
+                            </div>
+                        </div>
+
+                        <!-- CO NH3 Level -->
+                        <div class="scada-card" id="cardNh3Gas">
+                            <div class="scada-header">
+                                <span>CO NH3 Level</span>
+                                <span>ppm</span>
+                            </div>
+                            <div class="scada-value" id="valNh3Gas">0.05</div>
+                            <div class="scada-indicator">
+                                <div class="scada-fill" id="fillNh3Gas"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Context Badges -->
+                <div class="glass-panel">
+                    <h3 class="grid-section-title">Operational Context & Safety Compliance</h3>
+                    <div class="context-row" style="margin-top: 16px;">
+                        
+                        <!-- PPE -->
+                        <div class="context-badge">
+                            <div class="badge-info">
+                                <div class="badge-label">PPE Compliance</div>
+                                <div class="badge-value" id="valPPE">Yes</div>
+                            </div>
+                            <div class="badge-indicator active-green" id="indPPE"></div>
+                        </div>
+
+                        <!-- CCTV -->
+                        <div class="context-badge">
+                            <div class="badge-info">
+                                <div class="badge-label">CCTV Safety Alert</div>
+                                <div class="badge-value" id="valCCTV">None</div>
+                            </div>
+                            <div class="badge-indicator" id="indCCTV"></div>
+                        </div>
+
+                        <!-- Permit -->
+                        <div class="context-badge">
+                            <div class="badge-info">
+                                <div class="badge-label">Permit Validated</div>
+                                <div class="badge-value" id="valPermit">Hot Work</div>
+                            </div>
+                            <div class="badge-indicator active-green" id="indPermit"></div>
+                        </div>
+
+                        <!-- Maintenance -->
+                        <div class="context-badge">
+                            <div class="badge-info">
+                                <div class="badge-label">Maintenance Mode</div>
+                                <div class="badge-value" id="valMaint">Active</div>
+                            </div>
+                            <div class="badge-indicator" id="indMaint"></div>
+                        </div>
+
+                        <!-- Shift -->
+                        <div class="context-badge">
+                            <div class="badge-info">
+                                <div class="badge-label">Shift / Operator Count</div>
+                                <div class="badge-value" id="valShift">Day (4 Crew)</div>
+                            </div>
+                            <div class="badge-indicator active-green" id="indShift"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Console Logs -->
+                <div class="glass-panel">
+                    <h3 class="grid-section-title">Safety System Audit Trail</h3>
+                    <div class="audit-console" id="auditConsole" style="margin-top: 12px;">
+                        <div class="console-line"><span class="console-time">09:00:00</span> [System] Safety Monitoring Server initialized. Ready for stream.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script logic -->
+    <script>
+        const btnStreamToggle = document.getElementById("btnStreamToggle");
+        const speedRange = document.getElementById("speedRange");
+        const speedValue = document.getElementById("speedValue");
+        
+        const metaIndex = document.getElementById("metaIndex");
+        const metaTruth = document.getElementById("metaTruth");
+        const metaMatch = document.getElementById("metaMatch");
+        
+        const riskGaugeCard = document.getElementById("riskGaugeCard");
+        const gaugeArc = document.getElementById("gaugeArc");
+        const riskValue = document.getElementById("riskValue");
+        const riskConf = document.getElementById("riskConf");
+
+        const valProbLow = document.getElementById("valProbLow");
+        const barProbLow = document.getElementById("barProbLow");
+        const valProbMedium = document.getElementById("valProbMedium");
+        const barProbMedium = document.getElementById("barProbMedium");
+        const valProbHigh = document.getElementById("valProbHigh");
+        const barProbHigh = document.getElementById("barProbHigh");
+        const valProbCritical = document.getElementById("valProbCritical");
+        const barProbCritical = document.getElementById("barProbCritical");
+
+        const auditConsole = document.getElementById("auditConsole");
+
+        // Telemetry DOM elements
+        const valBlastFlow = document.getElementById("valBlastFlow");
+        const fillBlastFlow = document.getElementById("fillBlastFlow");
+        const valTopTemp = document.getElementById("valTopTemp");
+        const fillTopTemp = document.getElementById("fillTopTemp");
+        const valCoPressure = document.getElementById("valCoPressure");
+        const fillCoPressure = document.getElementById("fillCoPressure");
+        const valCoGas = document.getElementById("valCoGas");
+        const fillCoGas = document.getElementById("fillCoGas");
+        const valH2Gas = document.getElementById("valH2Gas");
+        const fillH2Gas = document.getElementById("fillH2Gas");
+        const valNh3Gas = document.getElementById("valNh3Gas");
+        const fillNh3Gas = document.getElementById("fillNh3Gas");
+
+        // Context DOM elements
+        const valPPE = document.getElementById("valPPE");
+        const indPPE = document.getElementById("indPPE");
+        const valCCTV = document.getElementById("valCCTV");
+        const indCCTV = document.getElementById("indCCTV");
+        const valPermit = document.getElementById("valPermit");
+        const indPermit = document.getElementById("indPermit");
+        const valMaint = document.getElementById("valMaint");
+        const indMaint = document.getElementById("indMaint");
+        const valShift = document.getElementById("valShift");
+
+        let isStreaming = false;
+        let streamTimer = null;
+        let localIndex = 0;
+
+        // Colors configurations
+        const colors = {
+            'Low': '#00f2fe',
+            'Medium': '#ffd200',
+            'High': '#ff7600',
+            'Critical': '#ff3366'
+        };
+
+        // Scale thresholds for telemetry visual warnings
+        const thresholds = {
+            BlastFlow: { max: 3000, warn: 2200 },
+            TopTemp: { max: 250, warn: 160 },
+            CoPressure: { max: 5.0, warn: 3.5 },
+            CoGas: { max: 5.0, warn: 3.0 },
+            H2Gas: { max: 5.5, warn: 4.0 },
+            Nh3Gas: { max: 1.0, warn: 0.5 }
+        };
+
+        // Toggle Streaming
+        btnStreamToggle.addEventListener("click", () => {
+            if (isStreaming) {
+                stopStream();
+            } else {
+                startStream();
+            }
+        });
+
+        // Speed slider
+        speedRange.addEventListener("input", (e) => {
+            const val = e.target.value;
+            speedValue.innerText = `${(val / 1000).toFixed(1)}s`;
+            if (isStreaming) {
+                stopStream();
+                startStream();
+            }
+        });
+
+        function startStream() {
+            isStreaming = true;
+            btnStreamToggle.innerHTML = `
+                <svg style="width:16px;height:16px" viewBox="0 0 24 24"><path fill="currentColor" d="M14,19H18V5H14M6,19H10V5H6V19Z" /></svg>
+                <span>Pause Stream</span>
+            `;
+            btnStreamToggle.classList.add("btn-secondary");
+            btnStreamToggle.classList.remove("btn-primary");
+            
+            logToConsole("Streaming started.");
+            fetchNextStep();
+            streamTimer = setInterval(fetchNextStep, speedRange.value);
+        }
+
+        function stopStream() {
+            isStreaming = false;
+            btnStreamToggle.innerHTML = `
+                <svg style="width:16px;height:16px" viewBox="0 0 24 24"><path fill="currentColor" d="M8,5.14V19.14L19,12.14L8,5.14Z" /></svg>
+                <span>Start Stream</span>
+            `;
+            btnStreamToggle.classList.add("btn-primary");
+            btnStreamToggle.classList.remove("btn-secondary");
+            
+            logToConsole("Streaming paused.");
+            clearInterval(streamTimer);
+        }
+
+        function logToConsole(msg, isAlert = false) {
+            const now = new Date();
+            const timeStr = now.toTimeString().split(' ')[0];
+            const colorClass = isAlert ? 'style="color: var(--color-critical);"' : '';
+            const line = `<div class="console-line"><span class="console-time">${timeStr}</span> <span ${colorClass}>${msg}</span></div>`;
+            auditConsole.innerHTML += line;
+            auditConsole.scrollTop = auditConsole.scrollHeight;
+        }
+
+        async function fetchNextStep() {
+            try {
+                // 1. Get raw telemetry from mock SCADA endpoint
+                const res = await fetch("/api/stream");
+                if (!res.ok) throw new Error("SCADA stream offline");
+                
+                const telemetry = await res.json();
+                
+                // Update Index info
+                localIndex++;
+                metaIndex.innerText = String(localIndex).padStart(5, '0');
+                const groundTruth = telemetry["Future_Risk_Level"] || "Low";
+                metaTruth.innerText = groundTruth;
+                
+                // 2. Post telemetry to inference prediction endpoint
+                const predRes = await fetch("/api/predict", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(telemetry)
+                });
+                if (!predRes.ok) throw new Error("Inference engine failure");
+                
+                const prediction = await predRes.json();
+                
+                // 3. Render all UI components
+                updateUI(telemetry, prediction, groundTruth);
+                
+            } catch (err) {
+                logToConsole(`Error: ${err.message}`, true);
+                stopStream();
+            }
+        }
+
+        function updateUI(telemetry, prediction, groundTruth) {
+            // A. Update Risk Gauge
+            const predClass = prediction.predicted_class;
+            const conf = prediction.confidence;
+            
+            // Set Gauge color class
+            riskGaugeCard.className = `glass-panel gauge-card state-${predClass.toLowerCase()}`;
+            
+            // Update labels
+            riskValue.innerText = predClass;
+            riskValue.style.color = colors[predClass];
+            riskConf.innerText = `Conf: ${(conf * 100).toFixed(1)}%`;
+            
+            // Update circular SVG progress
+            const circumference = 565.48;
+            const offset = circumference - (conf * circumference);
+            gaugeArc.style.strokeDashoffset = offset;
+            gaugeArc.setAttribute("stroke", colors[predClass]);
+
+            // B. Update Probability Bars
+            const probs = prediction.probabilities;
+            
+            valProbLow.innerText = `${(probs["Low"] * 100).toFixed(1)}%`;
+            barProbLow.style.width = `${(probs["Low"] * 100)}%`;
+            
+            valProbMedium.innerText = `${(probs["Medium"] * 100).toFixed(1)}%`;
+            barProbMedium.style.width = `${(probs["Medium"] * 100)}%`;
+            
+            valProbHigh.innerText = `${(probs["High"] * 100).toFixed(1)}%`;
+            barProbHigh.style.width = `${(probs["High"] * 100)}%`;
+            
+            valProbCritical.innerText = `${(probs["Critical"] * 100).toFixed(1)}%`;
+            barProbCritical.style.width = `${(probs["Critical"] * 100)}%`;
+
+            // C. Match comparison
+            if (predClass === groundTruth) {
+                metaMatch.innerHTML = '<span style="color:#10b981;font-weight:bold;">MATCH</span>';
+            } else {
+                metaMatch.innerHTML = '<span style="color:var(--color-critical);font-weight:bold;">MISMATCH</span>';
+                logToConsole(`Anomaly: Model predicted ${predClass}, actual state is ${groundTruth}!`, true);
+            }
+
+            // D. Continuous Telemetry Dials
+            renderSCADAValue("valBlastFlow", "fillBlastFlow", "cardBlastFlow", telemetry["BF_Blast_Flow"], thresholds.BlastFlow);
+            renderSCADAValue("valTopTemp", "fillTopTemp", "cardTopTemp", telemetry["BF_Top_Temperature"], thresholds.TopTemp);
+            renderSCADAValue("valCoPressure", "fillCoPressure", "cardCoPressure", telemetry["CO_Gas_Pressure"], thresholds.CoPressure);
+            renderSCADAValue("valCoGas", "fillCoGas", "cardCoGas", telemetry["CO_CO"], thresholds.CoGas);
+            renderSCADAValue("valH2Gas", "fillH2Gas", "cardH2Gas", telemetry["BF_H2"], thresholds.H2Gas);
+            renderSCADAValue("valNh3Gas", "fillNh3Gas", "cardNh3Gas", telemetry["CO_NH3"], thresholds.Nh3Gas);
+
+            // E. Context Badges
+            // PPE Compliance
+            const ppe = telemetry["PPE_Compliance"] || "No";
+            valPPE.innerText = ppe;
+            if (ppe === "Yes") {
+                indPPE.className = "badge-indicator active-green";
+            } else {
+                indPPE.className = "badge-indicator active-red";
+                logToConsole("Safety violation: Worker observed without PPE!", true);
+            }
+
+            // CCTV Event
+            const cctv = telemetry["CCTV_Event"] || "None";
+            valCCTV.innerText = cctv;
+            if (cctv === "None") {
+                indCCTV.className = "badge-indicator";
+            } else if (cctv === "Incident") {
+                indCCTV.className = "badge-indicator active-red";
+                logToConsole(`Alert: CCTV incident flag active!`, true);
+            } else {
+                indCCTV.className = "badge-indicator active-orange";
+            }
+
+            // Permit Validation
+            const permit = telemetry["Permit_Type"] || "None";
+            valPermit.innerText = permit;
+            if (permit === "None") {
+                indPermit.className = "badge-indicator";
+            } else {
+                indPermit.className = "badge-indicator active-green";
+            }
+
+            // Maintenance Status
+            const maint = telemetry["Maintenance_Active"];
+            valMaint.innerText = maint ? "Active" : "Inactive";
+            if (maint) {
+                indMaint.className = "badge-indicator active-orange";
+            } else {
+                indMaint.className = "badge-indicator";
+            }
+
+            // Shift Crew
+            const shift = telemetry["Shift_Type"] || "Day";
+            const workers = telemetry["Worker_Count"] || 0;
+            valShift.innerText = `${shift} (${workers} Crew)`;
+
+            // Audit messages for hazards
+            if (predClass === "Critical" || predClass === "High") {
+                logToConsole(`Warning: ${predClass} Safety Risk detected! Confidence: ${(conf * 100).toFixed(1)}%`, true);
+            }
+        }
+
+        function renderSCADAValue(valId, fillId, cardId, value, threshold) {
+            const numVal = parseFloat(value) || 0;
+            document.getElementById(valId).innerText = numVal.toFixed(2);
+            
+            // Calculate percentage width
+            const pct = Math.min(100, (numVal / threshold.max) * 100);
+            document.getElementById(fillId).style.width = `${pct}%`;
+            
+            // Set warning classes
+            const card = document.getElementById(cardId);
+            if (numVal >= threshold.warn) {
+                card.classList.add("alert");
+            } else {
+                card.classList.remove("alert");
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+Metric,Value
+Number of Rows,50000
+Number of Columns,193
+Feature Count,192
+Target Column Present,True
+Numeric Columns,177
+Boolean Columns,3
+Categorical Columns,13
+Memory Usage (MB),106.65

@@ -1,0 +1,5 @@
+Class,Count,Percentage,Expected_Percentage,Deviation,Status
+Low,20000,40.0,40.0,0.0,OK
+Medium,15000,30.0,30.0,0.0,OK
+High,10000,20.0,20.0,0.0,OK
+Critical,5000,10.0,10.0,0.0,OK

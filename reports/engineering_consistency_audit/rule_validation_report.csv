@@ -1,0 +1,7 @@
+Rule,Target_Sensor,Expected_Condition,Violations_Count,Accuracy,Status
+Rule_R001,BF_CO,BF_CO > 30.0,28995,42.010000000000005,FAIL
+Rule_R002,CO_CO,CO_CO > 3.0,12586,74.828,FAIL
+Rule_R003,BF_H2,BF_H2 > 4.0,5081,89.838,FAIL
+Rule_R004,CO_NH3,CO_NH3 > 5.0,6156,87.688,FAIL
+Rule_R005,BF_Top_Temperature,BF_Top_Temperature > 220.0,6102,87.79599999999999,FAIL
+Rule_R006,CO_Oven_Temperature,CO_Oven_Temperature > 1100.0,6956,86.088,FAIL

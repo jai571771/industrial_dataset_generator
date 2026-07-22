@@ -1,0 +1,5 @@
+Check,Count,Status
+Exact Duplicate Rows,0,OK
+Duplicate Timestamps,0,OK
+Duplicate Event IDs (Excl. None),19999,WARNING
+Duplicate Timestamp + Event_ID,0,OK

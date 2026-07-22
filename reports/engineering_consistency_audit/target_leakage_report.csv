@@ -1,0 +1,25 @@
+Feature,Spearman_Correlation,Mutual_Information,Decision_Tree_Importance,Risk_Category,Recommendation
+Compound_Risk_Score,0.7322507656117709,0.4337475544619058,0.0,Remove Before Training,Direct mathematical parent of classification target. Causes trivial 100% accuracy.
+Safety_Index,-0.9649573439100563,1.281894226494777,0.5238095238095238,Remove Before Training,Direct mathematical parent of classification target. Causes trivial 100% accuracy.
+Safety_Lead_Indicator,0.5833501491364915,0.20582250290993698,0.0,Moderate Leakage Risk,Evaluate carefully. Contains aggregated downstream state information.
+Minutes_To_Incident,-0.8944271909999157,0.6807397659804844,0.4761904761904761,High Leakage Risk,Extremely high association with target. Indicates information leak.
+Rule_R001,0.7961652852302337,0.48987658066484197,0.0,Moderate Leakage Risk,Evaluate carefully. Contains aggregated downstream state information.
+Rule_R002,,0.002515025491669043,0.0,Safe,Safe feature for model training.
+Rule_R003,0.6447197066172842,0.3073269769023974,0.0,Moderate Leakage Risk,Evaluate carefully. Contains aggregated downstream state information.
+Rule_R004,0.4491110486322841,0.2983337381547677,0.0,Safe,Safe feature for model training.
+Rule_R005,,0.0012029988888331289,0.0,Safe,Safe feature for model training.
+Rule_R006,,0.0,0.0,Safe,Safe feature for model training.
+Rule_R007,,0.0,0.0,Safe,Safe feature for model training.
+Rule_R008,,0.0,0.0,Safe,Safe feature for model training.
+Rule_R009,,0.0,0.0,Safe,Safe feature for model training.
+Rule_R010,,0.0040924281126986095,0.0,Safe,Safe feature for model training.
+Rule_R011,,0.0007551808372485702,0.0,Safe,Safe feature for model training.
+Rule_R012,,0.0,0.0,Safe,Safe feature for model training.
+Rule_R013,0.39382071346861003,0.1055726651921507,0.0,Safe,Safe feature for model training.
+Rule_R014,,0.0,0.0,Safe,Safe feature for model training.
+Rule_R015,,2.207645249230339e-05,0.0,Safe,Safe feature for model training.
+Rule_R016,0.39045960786966344,0.16658781602181616,0.0,Safe,Safe feature for model training.
+Rule_R017,,0.001075061805722477,0.0,Safe,Safe feature for model training.
+Rule_R018,-0.26284789540088727,0.3736895524085435,0.0,Moderate Leakage Risk,Evaluate carefully. Contains aggregated downstream state information.
+Rule_R019,0.5658631046081581,0.21994940263461027,0.0,Moderate Leakage Risk,Evaluate carefully. Contains aggregated downstream state information.
+Rule_R020,,0.0022652735790362755,0.0,Safe,Safe feature for model training.
